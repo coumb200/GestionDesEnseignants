@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.uasz.entities.Enseignant;
 import org.uasz.services.EnseignantService;
 
+import java.util.Optional;
+
 @Controller
 public class EnseignantController {
 
@@ -31,5 +33,12 @@ public class EnseignantController {
     public String save(Enseignant enseignant){
         enseignantService.add(enseignant);
         return "redirect:/";
+    }
+
+    @RequestMapping("/edit")
+    public String edit(long id, Model model){
+        Optional<Enseignant> enseignant = enseignantService.getById(id);
+        model.addAttribute("enseignant" , enseignant);
+        return "enseignant-edit";
     }
 }
